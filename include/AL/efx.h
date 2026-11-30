@@ -2,6 +2,7 @@
 #define AL_EFX_H
 
 #include <float.h>
+#include <stddef.h>
 
 #include "alc.h"
 #include "al.h"
@@ -166,6 +167,7 @@ extern "C" {
 #define AL_EFFECT_AUTOWAH                        0x000A
 #define AL_EFFECT_COMPRESSOR                     0x000B
 #define AL_EFFECT_EQUALIZER                      0x000C
+#define AL_EFFECT_USER                           0x0400 //User effects
 #define AL_EFFECT_EAXREVERB                      0x8000
 
 /* Auxiliary Effect Slot properties. */
@@ -279,6 +281,14 @@ AL_API void AL_APIENTRY alGetAuxiliaryEffectSloti(ALuint effectslot, ALenum para
 AL_API void AL_APIENTRY alGetAuxiliaryEffectSlotiv(ALuint effectslot, ALenum param, ALint *piValues);
 AL_API void AL_APIENTRY alGetAuxiliaryEffectSlotf(ALuint effectslot, ALenum param, ALfloat *pflValue);
 AL_API void AL_APIENTRY alGetAuxiliaryEffectSlotfv(ALuint effectslot, ALenum param, ALfloat *pflValues);
+
+struct UserEffectHooks {
+    void *(*createContext)();
+    void (*destroyContext)(void *ctx);
+    void (*setAudioSettings)(void *ctx,float frequency);
+    size_t (*process)(void *ctx,size_t channel, const float *input, size_t count, float *output);
+};
+AL_API ALuint AL_APIENTRY alDeclareUserEffect(UserEffectHooks *hooks);
 #endif
 
 /* Filter ranges and defaults. */

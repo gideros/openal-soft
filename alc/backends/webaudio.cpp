@@ -97,7 +97,7 @@ void WebAudioBackend::tick()
 	{
 		mDevice->renderSamples(buf, samples, 2);
 		EM_ASM({
-			var audioBuf = _WebAudio_ALSoft.createBuffer(2, $1, $2);
+			var audioBuf = _WebAudio_ALSoft.createBuffer(2, Number($1), $2);
 			var channel0 = audioBuf.getChannelData(0);
 			var channel1 = audioBuf.getChannelData(1);
 			var pData=$0;

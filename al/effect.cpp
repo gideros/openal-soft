@@ -57,6 +57,8 @@
 #include "eax/exception.h"
 #endif // ALSOFT_EAX
 
+std::vector<UserEffectHooks> gUserEffects;
+
 const EffectList gEffectList[16]{
     { "eaxreverb",   EAXREVERB_EFFECT,   AL_EFFECT_EAXREVERB },
     { "reverb",      REVERB_EFFECT,      AL_EFFECT_REVERB },
@@ -335,6 +337,8 @@ START_API_FUNC
     {
         bool isOk{value == AL_EFFECT_NULL};
         if(!isOk)
+            isOk=((value&AL_EFFECT_USER)&&((value&(AL_EFFECT_USER-1))<gUserEffects.size()));
+        if(!isOk)
         {
             for(const EffectList &effectitem : gEffectList)
             {
@@ -536,6 +540,15 @@ START_API_FUNC
     catch(effect_exception &e) {
         context->setError(e.errorCode(), "%s", e.what());
     }
+}
+END_API_FUNC
+
+AL_API ALuint AL_APIENTRY alDeclareUserEffect(UserEffectHooks *hooks)
+    START_API_FUNC
+{
+    ALuint effectId=gUserEffects.size();
+    gUserEffects.push_back(*hooks);
+    return AL_EFFECT_USER|effectId;
 }
 END_API_FUNC
 
@@ -755,6 +768,9 @@ bool IsValidEffectType(ALenum type) noexcept
 {
     if(type == AL_EFFECT_NULL)
         return true;
+
+    if(type&AL_EFFECT_USER)
+        return (type&(AL_EFFECT_USER-1))<gUserEffects.size();
 
     for(const auto &effect_item : gEffectList)
     {

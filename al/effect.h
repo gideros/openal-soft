@@ -6,7 +6,7 @@
 
 #include "al/effects/effects.h"
 #include "alc/effects/base.h"
-
+#include <vector>
 
 enum {
     EAXREVERB_EFFECT = 0,
@@ -37,6 +37,7 @@ struct EffectList {
     ALenum val;
 };
 extern const EffectList gEffectList[16];
+extern std::vector<UserEffectHooks> gUserEffects;
 
 
 struct ALeffect {

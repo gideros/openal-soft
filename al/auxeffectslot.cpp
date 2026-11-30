@@ -74,6 +74,7 @@ constexpr FactoryItem FactoryList[] = {
     { EffectSlotType::DedicatedDialog, DedicatedStateFactory_getFactory },
     { EffectSlotType::DedicatedLFE, DedicatedStateFactory_getFactory },
     { EffectSlotType::Convolution, ConvolutionStateFactory_getFactory },
+    { EffectSlotType::User, UserEffectStateFactory_getFactory },
 };
 
 EffectStateFactory *getFactoryByType(EffectSlotType type)
@@ -238,6 +239,8 @@ EffectSlotType EffectSlotTypeFromEnum(ALenum type)
     case AL_EFFECT_DEDICATED_DIALOGUE: return EffectSlotType::DedicatedDialog;
     case AL_EFFECT_CONVOLUTION_REVERB_SOFT: return EffectSlotType::Convolution;
     }
+    if (type&AL_EFFECT_USER)
+    	return EffectSlotType::User;
     ERR("Unhandled effect enum: 0x%04x\n", type);
     return EffectSlotType::None;
 }
@@ -946,6 +949,12 @@ ALenum ALeffectslot::initEffect(ALenum effectType, const EffectProps &effectProp
             return AL_INVALID_ENUM;
         }
         al::intrusive_ptr<EffectState> state{factory->create()};
+        if (effectType&AL_EFFECT_USER) {
+
+            UserEffectState *ustate=((UserEffectState *)state.get());
+            ustate->hooks=&gUserEffects[effectType&(AL_EFFECT_USER-1)];
+        }
+
 
         ALCdevice *device{context->mALDevice.get()};
         std::unique_lock<std::mutex> statelock{device->StateLock};

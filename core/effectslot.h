@@ -31,7 +31,8 @@ enum class EffectSlotType : unsigned char {
     EAXReverb,
     DedicatedLFE,
     DedicatedDialog,
-    Convolution
+    Convolution,
+	User
 };
 
 struct EffectSlotProps {

@@ -23,4 +23,6 @@ EffectStateFactory *DedicatedStateFactory_getFactory(void);
 
 EffectStateFactory *ConvolutionStateFactory_getFactory(void);
 
+EffectStateFactory *UserEffectStateFactory_getFactory(void);
+
 #endif /* EFFECTS_BASE_H */

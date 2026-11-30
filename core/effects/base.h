@@ -8,7 +8,9 @@
 #include "alspan.h"
 #include "atomic.h"
 #include "core/bufferline.h"
+#include "core/mixer.h"
 #include "intrusive_ptr.h"
+#include "AL/efx.h"
 
 struct BufferStorage;
 struct ContextBase;
@@ -196,6 +198,25 @@ struct EffectState : public al::intrusive_ref<EffectState> {
         const EffectProps *props, const EffectTarget target) = 0;
     virtual void process(const size_t samplesToDo, const al::span<const FloatBufferLine> samplesIn,
         const al::span<FloatBufferLine> samplesOut) = 0;
+};
+
+struct UserEffectState final : public EffectState {
+    UserEffectState();
+    ~UserEffectState() override;
+
+    void *context=nullptr;
+    UserEffectHooks *hooks = nullptr;
+    struct {
+        float Current[MaxAmbiChannels]{};
+        float Target[MaxAmbiChannels]{};
+    } mGains[MaxAmbiChannels];
+    void deviceUpdate(const DeviceBase *device, const Buffer &buffer) override;
+    void update(const ContextBase *context, const EffectSlot *slot, const EffectProps *props,
+                const EffectTarget target) override;
+    void process(const size_t samplesToDo, const al::span<const FloatBufferLine> samplesIn,
+                 const al::span<FloatBufferLine> samplesOut) override;
+
+    DEF_NEWDEL(UserEffectState)
 };
 
 
