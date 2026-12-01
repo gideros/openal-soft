@@ -6,6 +6,7 @@
 
 #include "alc/effects/base.h"
 #include "effects.h"
+#include <cstring>
 
 #ifdef ALSOFT_EAX
 #include "al/eax/exception.h"
