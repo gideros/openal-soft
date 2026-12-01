@@ -65,6 +65,7 @@ extern const EffectProps PshifterEffectProps;
 extern const EffectProps VmorpherEffectProps;
 extern const EffectProps DedicatedEffectProps;
 extern const EffectProps ConvolutionEffectProps;
+extern const EffectProps UserEffectProps;
 
 /* Vtables to get/set properties for the given effect types. */
 extern const EffectVtable NullEffectVtable;
@@ -83,6 +84,7 @@ extern const EffectVtable PshifterEffectVtable;
 extern const EffectVtable VmorpherEffectVtable;
 extern const EffectVtable DedicatedEffectVtable;
 extern const EffectVtable ConvolutionEffectVtable;
+extern const EffectVtable UserEffectVtable;
 
 
 #ifdef ALSOFT_EAX

@@ -115,6 +115,7 @@ constexpr EffectPropsItem EffectPropsList[] = {
     { AL_EFFECT_DEDICATED_LOW_FREQUENCY_EFFECT, DedicatedEffectProps, DedicatedEffectVtable },
     { AL_EFFECT_CONVOLUTION_REVERB_SOFT, ConvolutionEffectProps, ConvolutionEffectVtable },
 };
+constexpr EffectPropsItem UserEffectPropsItem={ AL_EFFECT_USER, UserEffectProps, UserEffectVtable };
 
 
 void ALeffect_setParami(ALeffect *effect, ALenum param, int value)
@@ -138,6 +139,8 @@ void ALeffect_getParamfv(const ALeffect *effect, ALenum param, float *values)
 
 const EffectPropsItem *getEffectPropsItemByType(ALenum type)
 {
+    if (type&AL_EFFECT_USER)
+        return &UserEffectPropsItem;
     auto iter = std::find_if(std::begin(EffectPropsList), std::end(EffectPropsList),
         [type](const EffectPropsItem &item) noexcept -> bool
         { return item.Type == type; });

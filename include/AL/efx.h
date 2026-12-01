@@ -285,7 +285,7 @@ AL_API void AL_APIENTRY alGetAuxiliaryEffectSlotfv(ALuint effectslot, ALenum par
 struct UserEffectHooks {
     void *(*createContext)();
     void (*destroyContext)(void *ctx);
-    void (*setAudioSettings)(void *ctx,float frequency);
+    void (*setAudioSettings)(void *ctx,float frequency,const float *params);
     size_t (*process)(void *ctx,size_t channel, const float *input, size_t count, float *output);
 };
 AL_API ALuint AL_APIENTRY alDeclareUserEffect(UserEffectHooks *hooks);

@@ -118,7 +118,7 @@ void UserEffectState::deviceUpdate(const DeviceBase* /*device*/, const Buffer& /
  * the effect is (re)loaded into a slot.
  */
 void UserEffectState::update(const ContextBase* bcontext, const EffectSlot* slot,
-    const EffectProps* /*props*/, const EffectTarget target)
+    const EffectProps* props, const EffectTarget target)
 {
     mOutTarget = target.Main->Buffer;
     auto set_gains = [slot,target](auto &chan, al::span<const float,MaxAmbiChannels> coeffs)
@@ -130,7 +130,7 @@ void UserEffectState::update(const ContextBase* bcontext, const EffectSlot* slot
             context=hooks->createContext();
         const DeviceBase *device{bcontext->mDevice};
         auto frequency = static_cast<float>(device->Frequency);
-        hooks->setAudioSettings(context,frequency);
+        hooks->setAudioSettings(context,frequency,props->User.Params);
     }
 }
 

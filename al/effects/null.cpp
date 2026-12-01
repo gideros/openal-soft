@@ -96,6 +96,21 @@ DEFINE_ALEFFECT_VTABLE(Null);
 
 const EffectProps NullEffectProps{genDefaultProps()};
 
+void User_setParamfv(EffectProps *props, ALenum param, const float *vals)
+{
+    if ((param>0)&&(param<=16))
+        memcpy(props->User.Params,vals,sizeof(float)*param);
+}
+
+const EffectVtable UserEffectVtable = {
+    Null_setParami, Null_setParamiv,
+    Null_setParamf, User_setParamfv,
+    Null_getParami, Null_getParamiv,
+    Null_getParamf, Null_getParamfv,
+};
+
+const EffectProps UserEffectProps{genDefaultProps()};
+
 
 #ifdef ALSOFT_EAX
 namespace {

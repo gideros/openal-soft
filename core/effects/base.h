@@ -174,6 +174,10 @@ union EffectProps {
     struct {
         float Gain;
     } Dedicated;
+
+    struct {
+        float Params[16];
+    } User;
 };
 
 
