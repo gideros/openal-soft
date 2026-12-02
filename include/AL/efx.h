@@ -289,6 +289,12 @@ struct UserEffectHooks {
     size_t (*process)(void *ctx,size_t channel, const float *input, size_t count, float *output);
 };
 AL_API ALuint AL_APIENTRY alDeclareUserEffect(UserEffectHooks *hooks);
+
+struct GlobalOutputHooks {
+    void (*output)(const float **channels,int nChannels, int nSamples);
+};
+AL_API void AL_APIENTRY alSetGlobalOutputHooks(GlobalOutputHooks *hooks);
+
 #endif
 
 /* Filter ranges and defaults. */

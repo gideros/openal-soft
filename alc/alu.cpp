@@ -78,6 +78,7 @@
 #include "threads.h"
 #include "vecmat.h"
 #include "vector.h"
+#include "al/effect.h"
 
 struct CTag;
 #ifdef HAVE_SSE
@@ -2128,6 +2129,16 @@ uint DeviceBase::renderSamples(const uint numSamples)
      */
     if(DitherDepth > 0.0f)
         ApplyDither(RealOut.Buffer, &DitherSeed, DitherDepth, samplesToDo);
+
+    if (gGlobalOutputHooks!=nullptr) {
+        //Send to hook if defined
+        int nChannel=0;
+        const float *channels[8];
+        for(const FloatBufferLine &inbuf : RealOut.Buffer)
+            if (nChannel<8)
+                channels[nChannel++]=inbuf.data();
+        gGlobalOutputHooks->output(channels,nChannel,samplesToDo);
+    }
 
     return samplesToDo;
 }

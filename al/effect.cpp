@@ -58,6 +58,7 @@
 #endif // ALSOFT_EAX
 
 std::vector<UserEffectHooks> gUserEffects;
+GlobalOutputHooks *gGlobalOutputHooks=nullptr;
 
 const EffectList gEffectList[16]{
     { "eaxreverb",   EAXREVERB_EFFECT,   AL_EFFECT_EAXREVERB },
@@ -552,6 +553,13 @@ AL_API ALuint AL_APIENTRY alDeclareUserEffect(UserEffectHooks *hooks)
     ALuint effectId=gUserEffects.size();
     gUserEffects.push_back(*hooks);
     return AL_EFFECT_USER|effectId;
+}
+END_API_FUNC
+
+AL_API void AL_APIENTRY alSetGlobalOutputHooks(GlobalOutputHooks *hooks)
+    START_API_FUNC
+{
+    gGlobalOutputHooks=hooks;
 }
 END_API_FUNC
 

@@ -38,7 +38,7 @@ struct EffectList {
 };
 extern const EffectList gEffectList[16];
 extern std::vector<UserEffectHooks> gUserEffects;
-
+extern GlobalOutputHooks *gGlobalOutputHooks;
 
 struct ALeffect {
     // Effect type (AL_EFFECT_NULL, ...)
